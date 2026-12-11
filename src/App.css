@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.bg-custom-gradient {
+    background: linear-gradient(135deg, #f8f7f6, #004E8F);
+}

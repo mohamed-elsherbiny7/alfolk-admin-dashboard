@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #f7f9ff;
+  --brand-primary: #4338ca;
+  --brand-secondary: #7c3aed;
+  --text-main: #1e1b4b;
+}
+
+body {
+  background: radial-gradient(
+    circle at top,
+    #eef2ff 0%,
+    var(--app-bg) 40%,
+    #f8fafc 100%
+  );
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* إخفاء عين المتصفح في Edge و Chrome */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c7d2fe transparent;
+}
+
+.bg-custom-gradient {
+  background: linear-gradient(135deg, #eeedec, #004e8f);
+  background-attachment: fixed;
+}
+
+/* Performance Optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.will-change-transform {
+  will-change: transform, opacity;
+}
+
+/* Optimize blur performance for Chrome */
+.backdrop-blur-md,
+.backdrop-blur-xl {
+  transform: translateZ(0);
+  /* Hardware acceleration */
+  backface-visibility: hidden;
+}
+
+/* Simplify blurs on lower-end devices or if lagging */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Utilities */
+.custom-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mask-fade-edges {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+/* Hover Scroll Utility */
+.hover-scroll-container {
+  overflow-x: hidden;
+  transition: overflow-x 0.3s ease;
+}
+
+.hover-scroll-container:hover {
+  overflow-x: auto;
+}
+
+.hover-scroll-container::-webkit-scrollbar {
+  height: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hover-scroll-container:hover::-webkit-scrollbar {
+  opacity: 1;
+}
+
+.hover-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hover-scroll-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.hover-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
